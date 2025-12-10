@@ -1,0 +1,58 @@
+# AI Agile Agent System Configuration
+
+# AWS Bedrock Configuration
+bedrock:
+  region: us-west-2
+  model_id: anthropic.claude-sonnet-4-5-v2:0
+  profile: ClaudeCodeUnix
+
+# Memory Configuration
+memory:
+  storage_path: ./memory/sessions
+  max_history_items: 50
+  context_window: 10
+
+# Integration Configuration
+integrations:
+  jira:
+    enabled: false
+    base_url: ""  # e.g., https://your-domain.atlassian.net
+    email: ""
+    api_token: ""
+    project_key: ""
+
+  git:
+    enabled: true
+    default_branch: main
+
+  documentation:
+    enabled: true
+    format: markdown  # markdown, confluence
+    output_dir: ./docs
+
+# Agent Configuration
+agents:
+  business_analyst:
+    name: "Business Analyst"
+    description: "Expert in documentation generation and reverse engineering"
+    max_tokens: 4096
+
+  product_owner:
+    name: "Product Owner"
+    description: "Technical SME for specifications and user story generation"
+    max_tokens: 4096
+
+  developer:
+    name: "Developer"
+    description: "Code generation, review, and unit testing"
+    max_tokens: 4096
+
+  qa_engineer:
+    name: "QA Engineer"
+    description: "Testing, code improvements, and acceptance criteria"
+    max_tokens: 4096
+
+  technical_writer:
+    name: "Technical Writer"
+    description: "Publishing features and updating help documents"
+    max_tokens: 4096
